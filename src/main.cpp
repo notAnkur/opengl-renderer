@@ -12,5 +12,18 @@ int main () {
 
     window = glfwCreateWindow(640, 480, "opengl renderer", NULL, NULL);
 
+    if (!window) {
+        std::cout << "window creation failed" << std::endl;
+        glfwTerminate();
+        return -1;
+    }
+
+    while (!glfwWindowShouldClose(window)) {
+        glfwPollEvents();
+    }
+
+    glfwDestroyWindow(window);
+    glfwTerminate();
+
     return 0;
 }
